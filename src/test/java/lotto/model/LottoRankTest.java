@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-@DisplayName("LottoRank 테스트")
+@DisplayName("LottoRank 클래스")
 class LottoRankTest {
 
     @Test
