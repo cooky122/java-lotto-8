@@ -1,8 +1,6 @@
 package lotto;
 
-import java.util.ArrayList;
 import java.util.List;
-import camp.nextstep.edu.missionutils.Randoms;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,22 +14,29 @@ public class Lotto {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
-    }
 
-    private List<List<Integer>> generateLotto(int numberOfLottos) {
-        List<List<Integer>> lottos = new ArrayList<>();
-
-        for(int i=0; i<numberOfLottos; i++) {
-            List<Integer> lotto = Randoms.pickUniqueNumbersInRange(1, 45, 6);
-            lottos.add(lotto);
+        if (!isNumbersInRange(numbers)) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
-
-        return lottos;
     }
 
-    private List<Integer> determineRank(List<List<Integer>> lottos) {
+    public int countMatches(Lotto winningLotto) {
+        long matchCount = this.numbers.stream()
+                .filter(winningLotto::contains)
+                .count();
+        return (int) matchCount;
+    }
 
+    public boolean contains(int number) {
+        return this.numbers.contains(number);
+    }
 
-        return null;
+    private boolean isNumbersInRange(List<Integer> numbers) {
+        for(Integer number : numbers) {
+            if(number < 1 || number > 45) {
+                return false;
+            }
+        }
+        return true;
     }
 }
