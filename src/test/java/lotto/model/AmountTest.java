@@ -11,11 +11,11 @@ import org.junit.jupiter.api.Test;
 class AmountTest {
 
     @Nested
-    @DisplayName("객체 생성")
+    @DisplayName("객체 생성 테스트코드")
      class CreateAmount {
 
         @Test
-        @DisplayName("1000원 단위의 양수 금액 입력 시 객체 생성을 성공한다. ")
+        @DisplayName("1000원 단위의 양수 금액 입력 시 객체 생성을 성공한다.")
         void givenValidAmount() {
             //given
             int validAmount = 5000;
