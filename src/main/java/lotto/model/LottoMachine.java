@@ -1,35 +1,32 @@
-package lotto;
+package lotto.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
-public class LottoGame {
-    private List<List<Integer>> generateLotto(int numberOfLottos) {
-        List<List<Integer>> lottos = new ArrayList<>();
+public class LottoMachine {
+
+    public List<Lotto> generateLotto(int numberOfLottos) {
+        List<Lotto> lottos = new ArrayList<>();
 
         for(int i=0; i<numberOfLottos; i++) {
-            List<Integer> lotto = Randoms.pickUniqueNumbersInRange(1, 45, 6);
-            lotto.sort(Comparator.naturalOrder());
-            lottos.add(lotto);
+            List<Integer> lottoNumbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
+            lottos.add(new Lotto(lottoNumbers));
         }
 
         return lottos;
     }
 
-    private List<Integer> determineRank(List<Lotto> purchasedLottos, Lotto winningLotto, int bonusNumber) {
-        List<Integer> ranks = new ArrayList<>();
-        boolean bonus = false;
+    public List<LottoRank> determineRank(List<Lotto> purchasedLottos, Lotto winningLotto, int bonusNumber) {
+        List<LottoRank> ranks = new ArrayList<>();
 
         for (Lotto lotto : purchasedLottos) {
             int matchCount = lotto.countMatches(winningLotto);
 
-            if (matchCount == 5) {
-                bonus = lotto.contains(bonusNumber);
-            }
+            boolean hasBonus = lotto.contains(bonusNumber);
 
-            int rank = calculateRank(matchCount, bonus);
+            LottoRank rank = LottoRank.valueOf(matchCount, hasBonus);
+
             ranks.add(rank);
         }
 
