@@ -9,14 +9,13 @@ import org.junit.jupiter.api.Test;
 
 @DisplayName("Amount 클래스")
 class AmountTest {
-    private final int TICKET_PRICE = 1000;
 
     @Nested
     @DisplayName("객체 생성")
      class CreateAmount {
 
         @Test
-        @DisplayName("1000원 단위의 양수 금액으로 객체 생성 성공")
+        @DisplayName("1000원 단위의 양수 금액 입력 시 객체 생성을 성공한다. ")
         void givenValidAmount() {
             //given
             int validAmount = 5000;
@@ -27,7 +26,7 @@ class AmountTest {
         }
 
         @Test
-        @DisplayName("금액으로 0 이하의 값을 입력시 예외를 발생")
+        @DisplayName("금액으로 0 이하의 값을 입력시 예외가 발생한다.")
         void givenZeroOrNegativeAmount() {
             //given
             int invalidAmount = -1000;
@@ -39,7 +38,7 @@ class AmountTest {
         }
 
         @Test
-        @DisplayName("금액이 1000원 단위가 아닌 경우 예외를 발생")
+        @DisplayName("금액이 1000원 단위가 아닌 경우 예외가 발생한다.")
         void givenNonMultipleOf1000Amount() {
             //given
             int invalidAmount = 8700;
