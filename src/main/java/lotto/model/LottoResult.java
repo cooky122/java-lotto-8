@@ -45,9 +45,7 @@ public class LottoResult {
     public Map<LottoRank, Integer> getRankCounts() {
         return rankCounts;
     }
-    public long getTotalPrize() {
-        return totalPrize;
-    }
+
     public double getProfitRate() {
         return profitRate;
     }
